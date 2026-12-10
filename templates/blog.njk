@@ -8,7 +8,7 @@ permalink: "blog.html"
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {%- set pageTitle = "Disney Tips, News & Family Stories | The Pixie Packed Family" %}
-{%- set pageDescription = "Real-family Disney tips, Walt Disney World news, packing help, outfit inspiration, and family stories from The Pixie Packed Family." %}
+{%- set pageDescription = "Real-family Disney tips, Walt Disney World news, packing help, and family stories from The Pixie Packed Family." %}
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ pageDescription }}">
 {%- set ogTitle = pageTitle %}
@@ -91,7 +91,6 @@ permalink: "blog.html"
   <button class="filter-btn" data-tag="travel-tips">Travel Tips</button>
   <button class="filter-btn" data-tag="disney-news">Disney News &amp; Updates</button>
   <button class="filter-btn" data-tag="parks-holidays">Parks &amp; Holidays</button>
-  <button class="filter-btn" data-tag="outfit-inspiration">Outfits &amp; Packing</button>
   <button class="filter-btn" data-tag="family-accessibility">Family &amp; Accessibility</button>
 </div>
 
@@ -99,7 +98,7 @@ permalink: "blog.html"
   <div class="wrap">
     <div class="blog-grid" id="blog-grid">
       {%- for post in collections.blogPosts %}
-      <a class="blog-card" data-tag="{{ post.data.tag }}" href="{{ post.url | stripLeadingSlash }}">
+      {% if post.data.tag != "outfit-inspiration" %}<a class="blog-card" data-tag="{{ post.data.tag }}" href="{{ post.url | stripLeadingSlash }}">
         {%- if post.data.hero_image %}
         <img class="blog-card-img" src="{{ post.data.hero_image }}" alt="{{ post.data.hero_alt }}">
         {%- endif %}
@@ -112,7 +111,7 @@ permalink: "blog.html"
           <p>{{ post.data.excerpt }}</p>
           <span class="read-more">Read More →</span>
         </div>
-      </a>
+      </a>{% endif %}
       {%- endfor %}
     </div>
     <p class="empty-state" id="empty-state">No posts in this category yet — check back soon!</p>
@@ -121,8 +120,8 @@ permalink: "blog.html"
 
 <footer>
   <div class="brand" style="justify-content:center; color:var(--white); margin-bottom:6px;">✦ The Pixie Packed Family</div>
-  <div class="footlinks"><a href="index.html">Home</a><a href="index.html#mission">About</a><a href="outfits.html">Shop Disney Collections</a><a href="apparel.html">Apparel</a><a href="accessories.html">Accessories</a><a href="holidays.html">Holidays &amp; Festivals</a><a href="sun-travel-essentials.html">Sun, Travel &amp; Personal Care</a></div>
-  <p style="font-size:0.75rem; color:rgba(255,255,255,0.35); max-width:600px; margin:12px auto 0;">As an Amazon Associate I earn from qualifying purchases.</p>
+  <div class="footlinks"><a href="index.html">Home</a><a href="index.html#mission">About</a><a href="blog.html">Disney Tips &amp; Articles</a><a href="index.html#guides">Free Planning Guides</a><a href="newsletter.html">Newsletter</a></div>
+  <p style="font-size:0.75rem; color:rgba(255,255,255,0.55); max-width:600px; margin:12px auto 0;">Helping families pack less stress &amp; more pixie dust ✨</p>
 </footer>
 
 <script>
